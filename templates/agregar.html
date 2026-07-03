@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Agregar estudiante{% endblock %}
+
+{% block content %}
+<h1>Agregar estudiante</h1>
+<div class="contenedor-pagina">
+    
+    <form class="form-card" method="POST">
+        <label>DNI *</label>
+        <input type="text" name="dni" required>
+
+        <label>Apellido *</label>
+        <input type="text" name="apellido" required>
+
+        <label>Nombre *</label>
+        <input type="text" name="nombre" required>
+
+        <label>Email</label>
+        <input type="email" name="email">
+
+        <label>Edad</label>
+        <input type="number" name="edad" min="0">
+
+        <label>Teléfono</label>
+        <input type="text" name="telefono">
+
+        <label>Carrera</label>
+        <input type="text" name="carrera">
+
+        <button type="submit">Guardar</button>
+        <a class="btn secondary" href="{{ url_for('index') }}">Volver</a>
+    </form>
+    <div class="contenedor-imagen">
+        <img src="{{ url_for('static', filename='tierra.png') }}" alt="imagen del planeta" class="imagen-fondo">
+    </div>
+</div>
+
+
+
+{% endblock %}

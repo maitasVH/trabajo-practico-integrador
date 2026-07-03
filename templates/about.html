@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}about{% endblock %}
+
+{% block content %}
+
+<div class="cartel-info">
+    <h1>Sistema: Gestión de Estudiante</h1>
+    
+    <h2>¿Para qué sirve?</h2>
+    <p>El sistema de gestión de estudiantes permite registrar, actualizar y eliminar información de los estudiantes de manera eficiente y organizada</p>
+    
+    <h2>Tecnología utilizada:</h2>
+    <ul>
+        <li>Python</li>
+        <li>jinja 2</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Flask</li>
+        <li>PostgreSQL</li>
+    </ul>
+    <h3>Alumno: Matias Vargas</h3>
+    <a class="btn" href="{{ url_for('index') }}">Volver al inicio</a>
+</div>
+
+{% endblock %} ```
