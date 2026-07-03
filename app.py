@@ -45,6 +45,7 @@ def agregar():
         edad = request.form.get("edad", "").strip()
         telefono = request.form.get("telefono", "").strip()
         carrera = request.form.get("carrera", "").strip()
+        genero = request.form.get("genero", "").strip()
 
         if not dni or not apellido or not nombre:
             flash("DNI, apellido y nombre son obligatorios.", "error")
@@ -55,10 +56,10 @@ def agregar():
                 with conn.cursor() as cur:
                     cur.execute(
                         """
-                        INSERT INTO estudiantes (dni, apellido, nombre, email, edad, telefono, carrera)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s)
+                        INSERT INTO estudiantes (dni, apellido, nombre, email, edad, telefono, carrera, genero)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                         """,
-                        (dni, apellido, nombre, email, edad, telefono, carrera),
+                        (dni, apellido, nombre, email, edad, telefono, carrera, genero),
                     )
                 conn.commit()
             flash("Estudiante agregado correctamente.", "success")
@@ -83,7 +84,7 @@ def editar(id):
         edad = request.form.get("edad", "").strip()
         telefono = request.form.get("telefono", "").strip()
         carrera = request.form.get("carrera", "").strip()
-
+        genero = request.form.get("genero", "").strip()
         if not dni or not apellido or not nombre:
             flash("DNI, apellido y nombre son obligatorios.", "error")
             return redirect(url_for("editar", id=id))
@@ -94,10 +95,10 @@ def editar(id):
                     cur.execute(
                         """
                         UPDATE estudiantes
-                        SET dni=%s, apellido=%s, nombre=%s, email=%s, edad=%s, telefono=%s, carrera=%s
+                        SET dni=%s, apellido=%s, nombre=%s, email=%s, edad=%s, telefono=%s, carrera=%s, genero=%s
                         WHERE id=%s
                         """,
-                        (dni, apellido, nombre, email, edad, telefono, carrera, id),
+                        (dni, apellido, nombre, email, edad, telefono, carrera, genero, id),
                     )
                 conn.commit()
             flash("Estudiante actualizado correctamente.", "success")
@@ -114,7 +115,7 @@ def editar(id):
     if not estudiante:
         flash("No se encontró el estudiante solicitado.", "error")
         return redirect(url_for("index"))
-
+    
     return render_template("editar.html", estudiante=estudiante)
 
 
@@ -150,9 +151,10 @@ def buscar():
                 OR edad :: text ILIKE %s 
                 OR carrera ILIKE %s 
                 OR telefono ILIKE %s
+                OR genero ILIKE %s
                 ORDER BY id ASC
                 """,
-                (termino,) * 7,
+                (termino,) * 8,
             )
             
             estudiantes = cur.fetchall()

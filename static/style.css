@@ -2,7 +2,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     background: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
     margin: 0;
-    color: #828588;
+    color: #f8f8f8;
 }
 
 .container {
@@ -88,7 +88,7 @@ th, td {
 }
 
 th {
-    background: #263238;
+    background: #383f81cd;
     color: white;
 }
 
@@ -168,7 +168,7 @@ tr:hover {
 
 .empty {
     text-align: center;
-    color: #777;
+    color: #777777;
 }
 
 .cartel-info{

@@ -27,6 +27,9 @@
         <label>Carrera</label>
         <input type="text" name="carrera" value="{{ estudiante.carrera }}">
 
+        <label>Género</label>
+        <input type="text" name="genero" value="{{ estudiante.genero }}">
+
         <button type="submit" class="boton">Actualizar</button>
         <a class="btn secondary" href="{{ url_for('index') }}">Volver</a>
     </form>
